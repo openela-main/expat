@@ -1,7 +1,7 @@
 Summary: An XML parser library
 Name: expat
 Version: 2.5.0
-Release: 9%{?dist}.8
+Release: 9%{?dist}.11
 Source: https://github.com/libexpat/libexpat/archive/R_2_5_0.tar.gz#/expat-%{version}.tar.gz
 URL: https://libexpat.github.io/
 VCS: git:https://github.com/libexpat/libexpat.git
@@ -58,6 +58,12 @@ Patch17: expat-2.5.0-CVE-2026-118370.patch
 # https://issues.redhat.com/browse/RHEL-287361
 # https://github.com/libexpat/libexpat/pull/1431
 Patch18: expat-2.5.0-CVE-2026-113351.patch
+# https://issues.redhat.com/browse/RHEL-306459
+# https://github.com/libexpat/libexpat/pull/1502
+Patch19: expat-2.5.0-CVE-2026-128241.patch
+# https://issues.redhat.com/browse/RHEL-320942
+# https://github.com/libexpat/libexpat/pull/1537
+Patch20: expat-2.5.0-CVE-2026-137992.patch
 
 %description
 This is expat, the C library for parsing XML, written by James Clark. Expat
@@ -105,6 +111,8 @@ pushd ..
 %patch16 -p1 -b .CVE-2026-117610
 %patch17 -p1 -b .CVE-2026-118370
 %patch18 -p1 -b .CVE-2026-113351
+%patch19 -p1 -b .CVE-2026-128241
+%patch20 -p1 -b .CVE-2026-137992
 popd
 
 sed -i 's/install-data-hook/do-nothing-please/' lib/Makefile.am
@@ -153,6 +161,19 @@ make check
 %{_libdir}/lib*.a
 
 %changelog
+* Fri Dec 11 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 2.5.0-9.11
+- CVE-2026-137992 expat: expat: Denial of Service via duplicate XML
+  attribute declarations
+- Resolves: RHEL-320942
+
+* Wed Dec 09 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 2.5.0-9.10
+- CVE-2026-128241 expat: libexpat xmlwf through 2.10.0 Symlink Following via -d Output Directory
+- Resolves: RHEL-306459
+
+* Wed Nov 18 2026 Tomas Korbar <tkorbar@redhat.com> - 2.5.0-9.9
+- Rebuild due to infrastructure issues
+- Resolves: RHEL-290462
+
 * Thu Nov 12 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 2.5.0-9.8
 - CVE-2026-113351 expat: expat: Denial of Service via improper memory
   tracking in XML_ParserReset
